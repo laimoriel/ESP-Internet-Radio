@@ -1,0 +1,139 @@
+html {
+	font-family: Helvetica; 
+	text-align: center;
+	vertical-align: center;
+	margin: 0px auto; 
+	display: inline-block; 
+	}
+body {
+	margin-top: 50px;
+	}
+h4 {
+	font-size: 12px;
+	text-align: center;
+	vertical-align: center;
+	margin: 5px; 
+	color: black; 
+	}
+p {
+	font-size: 12px;
+	text-align: center;
+	vertical-align: center;
+	margin: 5px;
+	color: black;
+	}	
+	
+table {
+	margin: auto; 
+	border-collapse: collapse;
+	}
+.innertable {
+	tr:nth-child(even) {background-color: #f2f2f2;};
+	width: 100%;
+	}
+.outertable {
+	border: 1px solid #808080;
+	width: 350px;
+	}
+.silenttable {
+	border: none;
+	}
+
+th 	{
+	font-size: 13px;
+	text-align: center;
+	vertical-align: center;
+	color: black;
+	border: 2px solid #8080FF;
+	background-color: #BAC8F5;
+	}
+td 	{
+	font-size: 12px;
+	text-align: center;
+	vertical-align: center;
+	margin: 5px; 
+	border: 2px solid #8080FF; 
+	}
+.innertd {
+	font-size: 12px;
+	width: 25px;
+	height: 25px;
+	}
+.frametd {
+	font-size: 12px;
+	width: 50%;
+	height: 25px;
+	}
+.outertd {
+	border: 1px solid #808080;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	}
+.silenttd {
+	border: none;
+	}
+.tdrot {
+	text-orientation: mixed;
+	writing-mode: vertical-rl;
+	background-color: #BAC8F5;
+	}	
+
+select {
+	width: 70%;
+	padding: 4px;
+	border: 2px solid #8080FF;
+	border-radius: 4px;
+	}
+input {
+	width: 65%;
+	padding: 4px;
+	border: 2px solid #8080FF;
+	border-radius: 4px;
+	}
+input[type=submit] {
+    width: 45%;
+	}
+input::-webkit-outer-spin-button {
+	-webkit-appearance: none;
+	}
+input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	}
+input[type=number] {
+	-moz-appearance: textfield;
+	}
+	
+a:link, a:visited {
+	font-style: bold;
+	font-size:13px;
+	text-align: center;
+	vertical-align: center;
+	text-decoration: none;
+	margin: 3px;
+	padding: 3px;
+	color: black;
+	background-color: #BAC8F5;
+	border: 2px solid #8080FF;
+	border-radius: 4px;
+	}
+a:hover, a:active {
+	background-color: #8080FF;
+}
+
+.button {
+	padding: 5px;
+	font-size: 12px;
+	text-align: center;
+	outline: none;
+	color: black;
+	background-color: #BAC8F5;; //green
+	border: #8080FF;
+	border-radius: 4px;
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	-khtml-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}

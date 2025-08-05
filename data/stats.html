@@ -1,0 +1,41 @@
+ <!DOCTYPE html>
+ <html>
+ <head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+	<meta http-equiv="refresh" content="5"> 
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="mobile-web-app-title" content="Integra-tor">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="manifest" href="/manifest.json">
+	<link rel="icon" type="image/png" href="/integra-tor.png">
+	<title>ESP32Radio</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<table class="outertable">
+	<tr>
+		<td class="outertd">
+			<table class="silenttable">
+				<tr>
+					<td class="silenttd"><a href="/panel">PANEL</a></td>
+					<td class="silenttd"><a href="/stats">STATS</a></td>
+					<td class="silenttd"><a href="/settings">SETTINGS</a></td>
+				</tr>
+			</table><br/>
+			<h4>UPTIME: %UPTIME%</h4>
+		</td>
+	</tr>
+	<tr>
+		<td  class="outertd">
+			<table class="innertable">
+				<tr><th colspan="2">HEAP</th></tr>
+				<tr><th>Total</th><td>%HEAPSIZE%</td></tr>
+				<tr><th>Free</th><td>%HEAP%</td></tr>
+				<tr><th>Watermark</th><td>%HEAPLOW%</td></tr>
+				<tr><th>Max alloc</th><td>%HEAPALLOC%</td></tr>
+			</table>
+		</td>
+	</tr>
+</table>
+</body>
+</html>

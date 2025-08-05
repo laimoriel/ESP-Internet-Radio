@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="mobile-web-app-title" content="Integra-tor">
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="manifest" href="/manifest.json">
+	<link rel="icon" type="image/png" href="/integra-tor.png">
+    <title>ESP32Radio</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<table class="outertable">
+	<tr>
+		<td class="outertd">
+			<table class="silenttable">
+				<tr>
+					<td class="silenttd"><a href="/panel">PANEL</a></td>
+					<td class="silenttd"><a href="/stats">STATS</a></td>
+					<td class="silenttd"><a href="/settings">SETTINGS</a></td>
+				</tr>
+			</table><br/>
+			<h4>UPTIME: %UPTIME%</h4>
+		</td>
+	</tr>
+	<tr>
+		<td class="outertd">
+			<table class="innertable">
+				<label for="volume">Volume:  </label>
+				<input type="range" min="0" max="21" value="5" class="slider" id="volume" value=%VOLUME% onChange="updateVol()"><br/><br/>
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td class="outertd">
+			<table class="innertable" id="stationsTable">
+				%STATIONS%
+			</table>
+		</td>
+	</tr>
+	<tr>
+		<td class="outertd">
+			<button id="P999" onClick="sendButtonId(this.id)">&#x23F9</button><br/>
+			<input type="text" id="urltext" name="urltext" maxlength="128" value="%URL%"><br/>
+			<button id="urlsend" onClick="sendUrl()">Play</button><br/>
+		</td>
+	</tr>
+	<tr>
+		<td class="outertd">
+			<p id="message"></p>
+		</td>
+	</tr>
+</table>
+
+<script>
+	var gateway = `ws://${window.location.hostname}/ws`;
+	var websocket;
+	window.addEventListener('load', onLoad);
+
+	function onLoad(event) {
+		initWebSocket();
+	}
+
+	function initWebSocket() {
+		console.log('Trying to open a WebSocket connection...');
+		websocket = new WebSocket(gateway);
+		websocket.onopen    = onOpen;
+		websocket.onclose   = onClose;
+		websocket.onmessage = onMessage;
+	}
+
+	function onOpen(event) {
+		document.getElementById('message').innerText = 'Connected, ready.';
+		console.log('Connection opened');
+	}
+
+	function onClose(event) {
+		console.log('Connection closed');
+		document.getElementById('message').innerText = 'Not connected!';
+		setTimeout(initWebSocket, 2000);
+	}
+ 
+	function onMessage(event) {
+		console.log('Received data');
+		console.log(event.data);
+		const arguments = event.data.split("|");
+		if (document.getElementById(arguments[0])) {
+			console.log('Adres: ' + arguments[0]);
+			console.log('Wartosc: ' + arguments[1]);
+			document.getElementById(arguments[0]).innerHTML = arguments[1].trim();
+		}		
+	}
+	
+	function updateVol() {	
+		var volume;
+		volume = document.getElementById('volume').value;
+		if (websocket.readyState !== WebSocket.CLOSED) {
+			websocket.send('V' + volume);
+			console.log('Sending Volume ' + volume);
+		}
+		else {
+			console.log('Cannot send, not connected.');
+		}			
+	}
+
+	function sendUrl() {
+		var url;
+		url = document.getElementById('urltext').value;
+		if (websocket.readyState !== WebSocket.CLOSED) {
+			console.log('Sending URL ' + url);
+			websocket.send('T' + url);
+		}
+		else {
+			console.log('Cannot send, not connected.');
+		}			
+	}
+
+	function sendButtonId(clicked_id) {
+		if (websocket.readyState !== WebSocket.CLOSED) {
+			websocket.send(clicked_id);
+			console.log('Sending ' + clicked_id);
+		}
+		else {
+			console.log('Cannot send, not connected.');
+		}					
+	}
+  
+</script>
+</body>
+</html>
