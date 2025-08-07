@@ -37,5 +37,6 @@ String upTime(void);
 void initTables();
 void getFileStats(String);
 void readURLs(String);
+String memoryBlock(char* block, uint16_t length);
 
 
