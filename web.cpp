@@ -78,23 +78,98 @@ void handleWebSocketMessage(void *arg, uint8_t *data, size_t len) {
       }
       else {
         audio.stopSong();
-        audio.connecttohost(URLs[num]);
-        ws.textAll("message|Now playing " + String(names[num]));
+        audio.connecttohost((char *) URLs[num]);
+        ws.textAll("message|Now playing " + String((char *)names[num]));
       }
     }
     if (command == 'U') {
+      uint16_t numStation = (data[1] - '0') * 100 + (data[2] - '0') * 10 + (data[3] - '0');
+      if (numStation < 1) {
+        ws.textAll("message| Not possible!");
+      }
+      else {
+        char * tempNames = names[numStation];
+        char * tempURLs = URLs[numStation];
+        names[numStation] = names[numStation - 1];
+        URLs[numStation] = URLs[numStation - 1];
+        names[numStation - 1] = tempNames;
+        URLs[numStation - 1] = tempURLs;
+        ws.textAll("message| Station moved up.");
+      }
       ws.textAll("stationsTable|" + stationsTable());
     }
     if (command == 'D') {
       ws.textAll("stationsTable|" + stationsTable());
+      uint16_t numStation = (data[1] - '0') * 100 + (data[2] - '0') * 10 + (data[3] - '0');
+      if (numStation > numStations - 2) {
+        ws.textAll("message| Not possible!");
+      }
+      else {
+        char * tempNames = names[numStation];
+        char * tempURLs = URLs[numStation];
+        names[numStation] = names[numStation + 1];
+        URLs[numStation] = URLs[numStation + 1];
+        names[numStation + 1] = tempNames;
+        URLs[numStation + 1] = tempURLs;
+        ws.textAll("message| Station moved down.");
+      }
+      ws.textAll("stationsTable|" + stationsTable());
     }
     if (command == 'X') {
       uint16_t numStation = (data[1] - '0') * 100 + (data[2] - '0') * 10 + (data[3] - '0');
-      char * length = (char *) malloc((uint32_t) names[numStation + 1] - (uint32_t) names[numStation]);
-      ws.textAll("message|Deleting station " + String(numStation));
+      uint8_t offset = (uint32_t) names[numStation + 1] - (uint32_t) names[numStation];
+      if ((offset > 0) && (numStation < numStations - 1)) {
+        for (uint8_t i = numStation; i < numStations; i++) {
+          names[i] = names[i + 1];
+        }
+        for (uint8_t i = numStation; i < numStations - 1; i++) {
+          URLs[i] = URLs[i + 1];
+        }
+        fileSize -= offset;
+      }
+      numStations -= 1;
+      ws.textAll("message| Station " + String(numStation) + " deleted!");
       ws.textAll("stationsTable|" + stationsTable());
     }
   }
+}
+
+String memoryBlock(char* block, uint16_t length) {
+  extern uint16_t fileSize;
+  extern uint8_t numStations;
+  extern char * stations;
+  extern char ** URLs;
+  extern char ** names;
+  String output = "";
+  char * buffer = (char *) malloc((length + 1) * sizeof(char));
+  for (uint16_t i = 0; i < length; i++) {
+    buffer[i] = (block[i] == '\0') ? ('\n') : (block[i]);
+  }
+  buffer[length] = '\0';
+  output += String(buffer);
+  output += String("<br/>Stations:<br/>");
+  output += String((uint32_t)stations);
+  output += String("<br/>Nameptrs:<br/>");
+  for (uint8_t i = 0; i < numStations; i++) {
+    output += String((uint32_t) names[i] - (uint32_t) stations);
+    output += String("<br/>");
+  }
+  output += String("<br/>URLptrs:<br/>");
+  for (uint8_t i = 0; i < numStations; i++) {
+    output += String((uint32_t) URLs[i] - (uint32_t) stations);
+    output += String("<br/>");
+  }
+  output += String("<br/>Names:<br/>");
+  for (uint8_t i = 0; i < numStations; i++) {
+    output += String(names[i]);
+    output += String("<br/>");
+  }
+  output += String("<br/>URLs:<br/>");
+  for (uint8_t i = 0; i < numStations; i++) {
+    output += String(URLs[i]);
+    output += String("<br/>");
+  }
+  return output;
 }
 
 String stationsTable(void) {
